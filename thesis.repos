@@ -1,0 +1,29 @@
+# Upstream sources for the thesis workspace, pinned to the commits used so far.
+# Usage (from the workspace root):  vcs import src < thesis.repos
+# rosbot_ros: branch jazzy. The other five are the same pins as
+# rosbot_ros/rosbot/rosbot_simulation.repos.
+repositories:
+  rosbot_ros:
+    type: git
+    url: https://github.com/husarion/rosbot_ros.git
+    version: 30ef72f67dae6d904a9e07b2a7b7993cc16c03e5
+  husarion_asset_msgs:
+    type: git
+    url: https://github.com/husarion/husarion_asset_msgs.git
+    version: 45e1d686c761431e6cbb7fae066f2eb516b091da
+  husarion_components_description:
+    type: git
+    url: https://github.com/husarion/husarion_components_description.git
+    version: 5f783f89961bb16098184f5381b1a76058cec19e
+  husarion_controllers:
+    type: git
+    url: https://github.com/husarion/husarion_controllers
+    version: 724f4273b637a938ffb3171ebc0e5c96d020f98d
+  husarion_gz_worlds:
+    type: git
+    url: https://github.com/husarion/husarion_gz_worlds
+    version: 4f1fdd1d09b4d524261d9c335816439c5f11fb44
+  tf_namespace_bridge:
+    type: git
+    url: https://github.com/husarion/tf_namespace_bridge
+    version: 48ea8cd5184630d79ab54060e3a959881d58182c

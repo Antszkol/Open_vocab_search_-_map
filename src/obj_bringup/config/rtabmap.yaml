@@ -1,0 +1,38 @@
+# RTAB-Map params (RGB-D + 2D lidar, 3DoF). Topics/frames verified in sim 2026-11-12:
+#   /scan (laser), /camera/{color,depth}/... (optical frames), odom->base_link on /odometry/filtered
+# rtabmap parameters are strings by design (RTAB-Map convention).
+rtabmap:
+  ros__parameters:
+    use_sim_time: true
+    frame_id: base_link
+    odom_frame_id: odom
+    map_frame_id: map
+    subscribe_depth: false
+    subscribe_rgbd: true
+    subscribe_scan: true
+    approx_sync: true
+    approx_sync_max_interval: 0.05
+    topic_queue_size: 10
+    sync_queue_size: 20
+    qos: 1                      # reliable (sim publishers are reliable)
+    Mem/IncrementalMemory: "true"
+    Mem/InitWMWithAllNodes: "false"
+    RGBD/NeighborLinkRefining: "true"   # refine odom links with scan ICP
+    RGBD/ProximityBySpace: "true"
+    RGBD/AngularUpdate: "0.05"
+    RGBD/LinearUpdate: "0.05"
+    Reg/Strategy: "1"           # 0=visual, 1=ICP, 2=visual+ICP
+    Reg/Force3DoF: "true"       # planar robot
+    Optimizer/Slam2D: "true"
+    Icp/VoxelSize: "0.05"
+    Icp/PointToPlane: "false"   # 2D scan
+    Icp/MaxCorrespondenceDistance: "0.1"
+    Icp/Iterations: "30"
+    Grid/Sensor: "0"            # occupancy grid from lidar (for Nav2)
+    Grid/RangeMax: "8.0"
+    Grid/RayTracing: "true"
+    Grid/3D: "false"
+    Grid/CellSize: "0.05"
+    Vis/MinInliers: "12"
+    Kp/MaxFeatures: "400"
+    Rtabmap/DetectionRate: "2"  # Hz

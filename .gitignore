@@ -1,0 +1,23 @@
+# colcon output
+/build/
+/install/
+/log/
+
+# generated / local
+/frames/
+/.claude/settings.local.json
+__pycache__/
+.vscode/
+*.egg-info/
+*.pyc
+
+# upstream repos are imported with `vcs import src < thesis.repos`, not committed
+/src/*
+!/src/obj_*/
+
+# claude
+CLAUDE.md
+
+# docs
+
+/docs/*
