@@ -16,6 +16,44 @@ Simulation, RTAB-Map and Nav2 run from one launch file. The detector and the obj
 
 ![Sensor pipeline](images/sensor_pipeline.png)
 
+## Object layer creation pipeline
+
+1. **Open-set detection & segmentation** An image tagger (e.g. RAM++) proposes object
+   tags for each RGB frame; Grounding DINO detects them and SAM produces instance masks.
+   The tag list can be replaced by a fixed prompt if only specific categories should be
+   mapped. Each object stores a fine label, a CLIP embedding, and a loose category.
+
+2. **Lifting to 3D** Masks are projected onto the point cloud to segment objects.
+   New detections are associated with existing objects (3D overlap + semantic similarity).
+   A VLM, running in a slower loop on top of the mapping loop, verifies labels
+   and assigns coarse categories (e.g. sneakers, boots, sandals → *shoes*), while the fine
+   label is kept for user's query.
+
+3. **Anchoring** Each object is stored relative to the nearest RTAB-Map node, so it
+   follows graph optimization after loop closures. Objects ares tored as segmented point clouds.
+
+4. **Region layer.** Objects are grouped into *regions*: semantically coherent areas
+   such as a bus stop (stop, bench, bin), a car park, or a room. Unlike room-only
+   segmentation, regions also cover open environments. 
+   
+   Grouping combines:
+   * a geometric constraint: objects can share a region only if they are connected
+     through free space with a small geodesic/Euclidean distance ratio (walls split regions);
+   * a semantic proposal: a VLM names the area in view; region hypotheses accumulate
+     label votes across frames and merge when they overlap in 3D.
+     
+   This gives an object–region–map hierarchy, similar to the hierarchical 3D scene graphs
+   of Hydra and the task-driven regions of Clio.
+
+## Navigation & object search pipeline
+
+1. An LLM parses the user query (e.g. *"Find me shoes to wear to tonight's prom"*) into a
+   target category plus attributes (*shoes*, formal).
+2. The object graph is filtered by category and ranked by embedding/attribute relevance,
+   giving an ordered list of candidate goals.
+3. If no candidate matches, the LLM picks the regions most likely to contain the object,
+   and the robot explores the most promising frontier (VLM-scored, cf. VLFM).
+
 ## Requirements
 - Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic
 - `python3-vcstool`, `python3-rosdep`, `python3-colcon-common-extensions`
